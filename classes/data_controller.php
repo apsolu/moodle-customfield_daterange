@@ -170,12 +170,12 @@ class data_controller extends \core_customfield\data_controller {
             $value = $this->get_default_value();
         }
 
-        $data = json_decode($value);
-        if (isset($data->main, $data->additional) === false) {
-            $data = json_decode($this->get_default_value());
+        $data = json_decode($value, $associative = true);
+        if (isset($data['start'], $data['end']) === false) {
+            $data = json_decode($this->get_default_value(), $associative = true);
         }
 
-        $instance->{$this->get_form_element_name()} = (array) $data;
+        $instance->{$this->get_form_element_name()} = $data;
     }
 
     /**
